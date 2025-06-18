@@ -21,20 +21,22 @@ abstract class LiveStreamViewManagerSpec<T : View> : SimpleViewManager<T>() {
     when (commandId) {
       ViewProps.Commands.START_STREAMING.action -> {
         val requestId = args?.getInt(0) ?: return
-        val streamKey = args.getString(1)
-        val url = args.getString(2)
-        startStreaming(root, requestId, streamKey, url)
-      }
 
+        val streamKeyNullable = args.getString(1)
+        if (streamKeyNullable == null) {
+          throw IllegalArgumentException("streamKey is required and must not be null")
+        }
+
+        val url = args.getString(2) // nullable allowed
+        startStreaming(root, requestId, streamKeyNullable, url)
+      }
       ViewProps.Commands.STOP_STREAMING.action -> {
         stopStreaming(root)
       }
-
       ViewProps.Commands.ZOOM_RATIO.action -> {
         val zoomRatio = args?.getDouble(0)?.toFloat() ?: return
         setZoomRatioCommand(root, zoomRatio)
       }
-
       else -> throw IllegalArgumentException("Unsupported command: $commandId")
     }
   }

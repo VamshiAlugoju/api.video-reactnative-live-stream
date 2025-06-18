@@ -1,5 +1,5 @@
 {
-  "name": "@api.video/react-native-livestream",
+  "name": "@cbucket/react-native-livestream",
   "version": "2.0.2",
   "description": "RTMP live streaming library from api.video",
   "main": "lib/commonjs/index",
@@ -33,8 +33,8 @@
     "prepack": "bob build",
     "release": "release-it",
     "example": "yarn --cwd example",
-    "build:android": "cd example/android && ./gradlew assembleDebug --no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a",
-    "build:ios": "cd example/ios && xcodebuild -workspace Example.xcworkspace -scheme Example -configuration Debug -sdk iphonesimulator CC=clang CPLUSPLUS=clang++ LD=clang LDPLUSPLUS=clang++ GCC_OPTIMIZATION_LEVEL=0 GCC_PRECOMPILE_PREFIX_HEADER=YES ASSETCATALOG_COMPILER_OPTIMIZATION=time DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO",
+    "build:android": "node init && cd example/android && ./gradlew assembleDebug --no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a",
+    "build:ios": "node init && cd example/ios && xcodebuild -workspace Example.xcworkspace -scheme Example -configuration Debug -sdk iphonesimulator CC=clang CPLUSPLUS=clang++ LD=clang LDPLUSPLUS=clang++ GCC_OPTIMIZATION_LEVEL=0 GCC_PRECOMPILE_PREFIX_HEADER=YES ASSETCATALOG_COMPILER_OPTIMIZATION=time DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO",
     "bootstrap": "yarn example && yarn install && yarn example pods",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build"
   },
@@ -46,13 +46,13 @@
     "stream",
     "live-stream"
   ],
-  "repository": "https://github.com/apivideo/api.video-reactnative-live-stream",
+  "repository": "https://github.com/VamshiAlugoju/api.video-reactnative-live-stream.git",
   "author": "api.video ecosystem team <ecosystem@api.video> (https://api.video)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/apivideo/api.video-reactnative-live-stream/issues"
+    "url": "https://github.com/VamshiAlugoju/api.video-reactnative-live-stream.git/issues"
   },
-  "homepage": "https://github.com/apivideo/api.video-reactnative-live-stream#readme",
+  "homepage": "https://github.com/VamshiAlugoju/api.video-reactnative-live-stream.git#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -81,7 +81,7 @@
     "react-native-builder-bob": "^0.20.4",
     "release-it": "^15.8.0",
     "turbo": "^1.10.7",
-    "typescript": "5.0.4"
+    "typescript": "^5.0.4"
   },
   "resolutions": {
     "@types/react": "17.0.21"
